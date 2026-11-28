@@ -25,8 +25,8 @@ Build for production:
 npm run build
 ```
 
-## Data Sources
+## Data Sources & AI
 
-- **Live Mode**: Open-Meteo Air Quality, Weather, and Geocoding APIs (and OpenStreetMap Nominatim reverse geocoding when browser geolocation is explicitly requested).
+- **Live Mode (Default on load)**: Open-Meteo Air Quality, Weather, and Geocoding APIs (and OpenStreetMap Nominatim reverse geocoding when browser geolocation is explicitly requested). Falls back automatically to clearly labeled Demo data when offline or unavailable.
 - **Demo Mode**: Curated sample city profiles clearly labeled as Demo data.
-- **Optional AI Backend**: Set `VITE_AI_API_URL` to connect a custom conversational backend for Ask AERIS.
+- **Google Gemini AI (Ask AERIS)**: Uses the Vercel serverless endpoint [`api/ask.ts`](api/ask.ts) with `GEMINI_API_KEY` set in Vercel Environment Variables (kept strictly server-side). Falls back seamlessly to AERIS's built-in guidance engine if no key is configured.

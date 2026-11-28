@@ -456,21 +456,27 @@ export async function generateAerisChatReply(
   uncertaintyNote: string;
   suggestedAction?: ChatActionSuggestion;
 }> {
-  const externalEndpoint = import.meta.env.VITE_AI_API_URL as string | undefined;
-  if (externalEndpoint) {
-    try {
-      const res = await fetch(externalEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, air, prefs }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data?.text) return data;
+  const endpoint = (import.meta.env.VITE_AI_API_URL as string | undefined) || '/api/ask';
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 11500);
+
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({ question, air, prefs }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && !data.fallback && typeof data.text === 'string' && data.text.trim()) {
+        return data;
       }
-    } catch {
-      // Gracefully fall back to local guidance engine
     }
+  } catch {
+    // Gracefully fall back to local guidance engine when offline or running static Vite dev without serverless API
+  } finally {
+    clearTimeout(timeoutId);
   }
 
   // Brief natural thinking delay for conversational pacing

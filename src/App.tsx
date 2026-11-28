@@ -96,7 +96,7 @@ function buildWelcomeMessage(air: CityAirProfile): ChatMessage {
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('today');
   const [prefs, setPrefs] = useState<UserPreferences>(loadStoredPrefs);
-  const [dataMode, setDataMode] = useState<DataSourceMode>('demo');
+  const [dataMode, setDataMode] = useState<DataSourceMode>('live');
   const [air, setAir] = useState<CityAirProfile>(CITY_PRESETS[0].demoProfile);
   const [isLoadingAir, setIsLoadingAir] = useState(false);
   const [airErrorNotice, setAirErrorNotice] = useState<string | null>(null);
@@ -126,6 +126,7 @@ export function App() {
     buildWelcomeMessage(CITY_PRESETS[0].demoProfile),
   ]);
   const latestAirReqRef = useRef(0);
+  const didInitLiveRef = useRef(false);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -187,6 +188,24 @@ export function App() {
     },
     [prefs, syncDerivedGuidance]
   );
+
+  // Fetch live Open-Meteo readings automatically on initial startup (falls back cleanly to Demo data if offline)
+  useEffect(() => {
+    if (didInitLiveRef.current) return;
+    didInitLiveRef.current = true;
+    const defaultPreset = CITY_PRESETS[0];
+    loadCityAir(
+      {
+        city: defaultPreset.city,
+        region: defaultPreset.region,
+        country: defaultPreset.country,
+        latitude: defaultPreset.latitude,
+        longitude: defaultPreset.longitude,
+        fallbackPreset: defaultPreset.demoProfile,
+      },
+      'live'
+    );
+  }, [loadCityAir]);
 
   const handleChangeMode = (mode: DataSourceMode) => {
     setDataMode(mode);
