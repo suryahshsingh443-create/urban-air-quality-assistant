@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --aeris-ivory: #F7F7F1;
+    --aeris-surface: #FFFFFF;
+    --aeris-sage: #8BAF95;
+    --aeris-forest: #254334;
+    --aeris-mint: #E6F0E5;
+    --aeris-sky: #E8F1F4;
+    --aeris-lime: #D5E5AD;
+    --aeris-amber: #E9C98A;
+    --aeris-coral: #D98978;
+    --aeris-text: #26352C;
+    --aeris-muted: #79847A;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #F7F7F1;
+    color: #26352C;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F7F7F1;
+    color: #26352C;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Custom utility refinements */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.aeris-border {
+  border: 1px solid rgba(38, 53, 44, 0.08);
+}
+
+.aeris-card-shadow {
+  box-shadow: 0 8px 30px -12px rgba(37, 67, 52, 0.08), 0 1px 3px rgba(37, 67, 52, 0.03);
+}
+
+.aeris-soft-shadow {
+  box-shadow: 0 16px 40px -16px rgba(37, 67, 52, 0.1);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(121, 132, 122, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 67, 52, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
